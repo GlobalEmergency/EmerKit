@@ -47,10 +47,8 @@ jobs:
           fi
           IFS='.' read -r MAJOR MINOR PATCH <<< "$VERSION"
           BUILD_NUMBER=$((MAJOR * 10000 + MINOR * 100 + PATCH))
-          TAG="${{ inputs.tag || github.ref_name }}"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "build_number=$BUILD_NUMBER" >> "$GITHUB_OUTPUT"
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "📦 Version: $VERSION (build: $BUILD_NUMBER)"
 
       - name: Propagate version
@@ -133,10 +131,13 @@ jobs:
           releaseName: ${{ steps.version.outputs.version }}
 
       - name: Upload APK to Release
-        if: inputs.android_track != 'artifacts-only'
+        if: >-
+          inputs.android_track != 'artifacts-only' &&
+          (inputs.tag != '' || github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch)
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || format('v{0}', steps.version.outputs.version) }}
         run: |
-          gh release upload "${{ steps.version.outputs.tag }}" \
+          gh release upload "$RELEASE_TAG" \
             build/app/outputs/flutter-apk/app-release.apk \
-            --clobber || echo "⚠️ Could not attach to release"
+            --clobber
