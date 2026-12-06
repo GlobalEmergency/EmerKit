@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'shared/presentation/theme/app_theme.dart';
 import 'shared/presentation/router/app_router.dart';
 
