@@ -76,8 +76,8 @@
 
 | Componente / Component | Tecnologia / Technology |
 |---|---|
-| Framework | Flutter 3.x |
-| Lenguaje / Language | Dart 3.5+ |
+| Framework | Flutter 3.47+ |
+| Lenguaje / Language | Dart 3.13+ |
 | Arquitectura / Architecture | Feature-First DDD |
 | Navegacion / Navigation | GoRouter |
 | Testing | flutter_test (86+ tests) |
@@ -90,8 +90,8 @@
 
 ### Requisitos / Prerequisites
 
-- Flutter SDK >= 3.x ([flutter.dev](https://flutter.dev))
-- Dart SDK >= 3.5
+- Flutter SDK >= 3.47.0 ([flutter.dev](https://flutter.dev))
+- Dart SDK >= 3.13
 - Android Studio o VS Code con extension Flutter
 - Android SDK para builds Android
 

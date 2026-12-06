@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'info_bottom_sheet.dart';
 
@@ -60,12 +60,7 @@ class ToolScreenBase extends StatelessWidget {
         title: Text(title),
         actions: [
           if (extraActions != null) ...extraActions!,
-          IconButton(
-            icon: const Icon(Icons.menu_book_outlined),
-            tooltip: 'Info',
-            onPressed: () =>
-                showInfoSheet(context, title: title, child: infoBody),
-          ),
+          buildInfoAction(context, title, infoBody),
           if (onReset != null)
             IconButton(
               icon: const Icon(Icons.refresh),

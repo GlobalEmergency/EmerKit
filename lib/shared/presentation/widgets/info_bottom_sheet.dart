@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Muestra un BottomSheet deslizable con contenido informativo.
 /// Reutilizable por ToolScreenBase y por pantallas estáticas.
@@ -6,6 +6,7 @@ void showInfoSheet(
   BuildContext context, {
   required String title,
   required Widget child,
+  Widget? titleIcon,
 }) {
   showModalBottomSheet(
     context: context,
@@ -38,11 +39,14 @@ void showInfoSheet(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
             child: Row(
               children: [
-                Icon(Icons.menu_book,
-                    color: Theme.of(context).colorScheme.primary, size: 22),
+                titleIcon ??
+                    Icon(Icons.menu_book,
+                        color: Theme.of(context).colorScheme.primary, size: 22),
                 const SizedBox(width: 8),
-                Text(title, style: Theme.of(context).textTheme.titleLarge),
-                const Spacer(),
+                Expanded(
+                  child: Text(title,
+                      style: Theme.of(context).textTheme.titleLarge),
+                ),
                 IconButton(
                   icon: const Icon(Icons.close, size: 20),
                   onPressed: () => Navigator.pop(context),
@@ -64,7 +68,7 @@ void showInfoSheet(
   );
 }
 
-/// Botón de info para usar en AppBar.actions de pantallas que NO usan ToolScreenBase.
+/// Abre el panel de información desde la barra de la herramienta.
 Widget buildInfoAction(BuildContext context, String title, Widget infoContent) {
   return IconButton(
     icon: const Icon(Icons.menu_book_outlined),

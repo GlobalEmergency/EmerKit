@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'app_colors.dart';
 
 class AppTheme {
@@ -94,6 +94,9 @@ class AppTheme {
 
   static final light = ThemeData(
     useMaterial3: true,
+    bottomSheetTheme:
+        const BottomSheetThemeData(modalBarrierColor: Colors.black54),
+    dialogTheme: const DialogThemeData(barrierColor: Colors.black54),
     brightness: Brightness.light,
     colorSchemeSeed: AppColors.primary,
     scaffoldBackgroundColor: AppColors.surfaceLight,
@@ -129,6 +132,9 @@ class AppTheme {
 
   static final dark = ThemeData(
     useMaterial3: true,
+    bottomSheetTheme:
+        const BottomSheetThemeData(modalBarrierColor: Colors.black54),
+    dialogTheme: const DialogThemeData(barrierColor: Colors.black54),
     brightness: Brightness.dark,
     colorSchemeSeed: AppColors.primary,
     scaffoldBackgroundColor: AppColors.surfaceDark,

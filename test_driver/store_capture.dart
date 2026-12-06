@@ -53,7 +53,8 @@ Future<void> main() async {
 
   Future<void> home() async {
     stderr.writeln('Return to home');
-    await driver.tap(find.pageBack(), timeout: const Duration(seconds: 30));
+    await driver.tap(find.byType('BackButton'),
+        timeout: const Duration(seconds: 30));
     await driver.waitFor(find.byType('TextField'),
         timeout: const Duration(seconds: 30));
     await driver.tap(find.byType('TextField'),

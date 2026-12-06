@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:emerkit/shared/domain/entities/severity.dart';
 
 /// Banner de resultado que se muestra siempre en la parte superior de cada herramienta.
